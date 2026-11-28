@@ -2569,7 +2569,33 @@
     "model": "gpt-image-2.5-flare",
     "month": "2026-11",
     "original_reserved_cents": 50,
-    "reserved_cents": 500,
+    "reserved_cents": 50,
+    "result": {
+      "cost_basis": "Flare standard text input $5/M; image output $30/M; excludes FX/fees/tax",
+      "estimated_cost_usd": 0.00328,
+      "height": 624,
+      "model": "gpt-image-2.5-flare",
+      "reported_usage": {
+        "input_tokens": 272,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 272
+        },
+        "output_tokens": 64,
+        "output_tokens_details": {
+          "image_tokens": 64,
+          "text_tokens": 0
+        },
+        "total_tokens": 336
+      },
+      "request_id": "req_bae69a414f0a48f48bf3c7f2f0b77ac4",
+      "sha256": "aee143c803e812ffa34d747f431dd5f603b360c6afdf999f178c61b07ce86dc7",
+      "usage": {
+        "input_tokens": 272,
+        "output_tokens": 64
+      },
+      "width": 1872
+    },
     "state": "submitted"
   },
   "budget-policy": {
