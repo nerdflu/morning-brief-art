@@ -2638,15 +2638,45 @@
   "2026-12-01": {
     "date": "2026-12-01",
     "fingerprint": "86ac573bcad0b5533d9b1cde9fb60c3117b2f6c49799acbaabbba8d5c49e025f",
+    "invoice_verified": false,
+    "manifest": {
+      "date": "2026-12-01",
+      "display_sha256": "0e39da841593f7281895cfa0fae3645fd5035e0e627ec23faf1db0f4f24b38c5",
+      "format_contract": "landscape-cover-v3",
+      "framing": "native-landscape-cover-v3",
+      "height": 624,
+      "image_url": "https://raw.githubusercontent.com/nerdflu/morning-brief-art/e4996266f96c98c4eaa0ccc1ed775d41caaa8df6/images/2026/12/2026-12-01-landscape-cover-v3.png",
+      "layout": "solo",
+      "manifest_url": "https://raw.githubusercontent.com/nerdflu/morning-brief-art/ab1e7bbe0589ec8728161a90c70bbaac4d36d153/manifests/2026-12-01.json",
+      "model": "gpt-image-2.5-flare",
+      "original_height": 624,
+      "original_sha256": "9257bbde7e7f6f40ed21cfecc22128e1ef3f65a993c1c83e91f5a1c741be0c07",
+      "original_url": "https://raw.githubusercontent.com/nerdflu/morning-brief-art/c51e29bf9ab3766dbf9b78cd60032b3f43a2be24/images/2026/12/2026-12-01-landscape-cover-v3-original.png",
+      "original_width": 1872,
+      "source_crop_bounds": [
+        0,
+        0,
+        1872,
+        624
+      ],
+      "verified": true,
+      "width": 1872
+    },
     "model": "gpt-image-2.5-flare",
     "month": "2026-11",
     "original_reserved_cents": 50,
-    "reserved_cents": 50,
+    "reserved_cents": 2,
     "result": {
+      "archived_original_url": "https://raw.githubusercontent.com/nerdflu/morning-brief-art/c51e29bf9ab3766dbf9b78cd60032b3f43a2be24/images/2026/12/2026-12-01-landscape-cover-v3-original.png",
       "cost_basis": "Flare standard text input $5/M; image output $30/M; excludes FX/fees/tax",
       "estimated_cost_usd": 0.00325,
+      "format_contract": "landscape-cover-v3",
+      "framing": "native-landscape-cover-v3",
       "height": 624,
+      "layout": "solo",
       "model": "gpt-image-2.5-flare",
+      "original_height": 624,
+      "original_width": 1872,
       "reported_usage": {
         "input_tokens": 266,
         "input_tokens_details": {
@@ -2662,13 +2692,20 @@
       },
       "request_id": "req_639ae07dbe4d461db66852e94a73e5bd",
       "sha256": "9257bbde7e7f6f40ed21cfecc22128e1ef3f65a993c1c83e91f5a1c741be0c07",
+      "source_crop_bounds": [
+        0,
+        0,
+        1872,
+        624
+      ],
       "usage": {
         "input_tokens": 266,
         "output_tokens": 64
       },
       "width": 1872
     },
-    "state": "submitted"
+    "settlement_basis": "usage_estimate_usd_x_2_fx_x_1.2_fees_tax_rounded_up_plus_1_cent",
+    "state": "complete"
   },
   "budget-policy": {
     "approval_reference": "user-approved-2026-10-27-AUD5-daily-art",
