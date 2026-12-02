@@ -2712,8 +2712,9 @@
     "fingerprint": "f5dc2ab12aef9c1037f47880ef6004c75c56235c16813c8b8f88a4ae486ac8ac",
     "model": "gpt-image-2.5-flare",
     "month": "2026-12",
-    "reserved_cents": 50,
-    "state": "reserved"
+    "original_reserved_cents": 50,
+    "reserved_cents": 500,
+    "state": "submitted"
   },
   "budget-policy": {
     "approval_reference": "user-approved-2026-10-27-AUD5-daily-art",
