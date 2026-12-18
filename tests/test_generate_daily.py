@@ -107,16 +107,26 @@ class Tests(unittest.TestCase):
             self.assertFalse(g.get(db, '2026-10-27')['invoice_verified'])
             self.assertEqual(g.get(db, 'pilot:2026-10-26')['reserved_cents'], 10)
 
-    def test_uncertain_after_reconciliation_freezes_other_dates(self):
+    def test_reviewed_unknown_holds_each_request_and_never_retries(self):
         import reconcile_budget
         pilot = json.loads((Path(__file__).resolve().parents[1] / '.pipeline-tests/flare-access-2026-10-26.json').read_text())
         reconcile_budget.reconcile(self.store, pilot, 'fixture-approval', True)
+        fixture_transport = self.transport
         self.transport.fail = True
-        with self.assertRaises(g.Stopped):
-            g.generate(request(date='2026-10-27', concept='garden'), store=self.store, transport=self.transport, publisher=self.publish, pilot=pilot, clock=lambda: date(2026, 10, 26))
-        with self.assertRaisesRegex(g.Stopped, 'budget'):
-            g.generate(request(date='2026-10-28', concept='garden'), store=self.store, transport=self.transport, publisher=self.publish, pilot=pilot, clock=lambda: date(2026, 10, 26))
-        self.assertEqual(len(self.transport.calls), 1)
+        def run(day):
+            return g.generate(request(date=day, concept='garden'), store=self.store, transport=fixture_transport, publisher=self.publish, pilot=pilot, clock=lambda: date(2026, 11, 1))
+        for d in range(1, 11):
+            with self.assertRaisesRegex(g.Stopped, 'failed_no_retry'):
+                run(f'2026-11-{d:02}')
+        self.store = Store(self.tmp.name)
+        with self.assertRaisesRegex(g.Stopped, 'date_already_reserved_no_retry'):
+            run('2026-11-01')
+        with self.assertRaisesRegex(g.Stopped, 'monthly_budget_reserved'):
+            run('2026-11-11')
+        with self.store.locked() as db:
+            records = [r for r in db.records.values() if r.get('month') == '2026-11']
+            self.assertEqual([r['reserved_cents'] for r in records], [50]*10)
+        self.assertEqual(len(self.transport.calls), 10)
 
     def test_31_observed_usage_images_fit_reviewed_monthly_policy(self):
         import reconcile_budget

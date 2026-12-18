@@ -2713,7 +2713,10 @@
     "model": "gpt-image-2.5-flare",
     "month": "2026-12",
     "original_reserved_cents": 50,
-    "reserved_cents": 500,
+    "reserved_cents": 50,
+    "previous_blanket_hold_cents": 500,
+    "failure_accounting": "original_request_hold_no_retry",
+    "invoice_verified": false,
     "state": "uncertain_or_needs_review"
   },
   "budget-policy": {

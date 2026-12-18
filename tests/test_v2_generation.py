@@ -59,16 +59,16 @@ class V2GenerationTests(unittest.TestCase):
         original=self.run_request();record=self.store.get('2026-11-01');self.p.selected=dict(original,revision_id='approved',image_url=BASE+'approved.png')
         self.assertEqual(self.run_request(),self.p.selected)
         self.assertEqual(self.store.get('2026-11-01'),record);self.assertEqual(len(self.t.calls),1)
-    def test_unknown_call_freezes_and_cannot_repeat(self):
+    def test_unknown_call_holds_its_own_reservation_and_cannot_repeat(self):
         self.t.failure=TimeoutError()
         for _ in range(2):
             with self.assertRaises(g.Stopped):self.run_request()
-        self.assertEqual(self.store.get('2026-11-01')['reserved_cents'],500);self.assertEqual(len(self.t.calls),1)
+        self.assertEqual(self.store.get('2026-11-01')['reserved_cents'],50);self.assertEqual(len(self.t.calls),1)
     def test_cancel_leaves_durable_unknown_hold_before_call(self):
         self.t.failure=KeyboardInterrupt()
         with self.assertRaises(KeyboardInterrupt):self.run_request()
         self.assertEqual(self.store.get('2026-11-01')['state'],'submitted')
-        self.assertEqual(self.store.get('2026-11-01')['reserved_cents'],500)
+        self.assertEqual(self.store.get('2026-11-01')['reserved_cents'],50)
         with self.assertRaises(g.Stopped):self.run_request()
         self.assertEqual(len(self.t.calls),1)
     def test_tall_scene_completes_without_paid_retry(self):

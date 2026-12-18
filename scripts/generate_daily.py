@@ -12,7 +12,7 @@ import json
 import re
 
 from PIL import Image, ImageOps, ImageEnhance
-from check_flare_access import MODEL, PARAMETERS, validate_result
+from check_flare_access import ALLOWED_MODELS, MODEL, PARAMETERS, PilotError, usage_cost, validate_result
 from public_prompt import validate_public_request
 from display_image import derive_display
 
@@ -122,9 +122,11 @@ def generate(request, *, store, transport, publisher, pilot, clock=lambda: datet
         save(db, record_key, state)
         state['state'] = 'submitted'
         state['original_reserved_cents'] = reserve_cents
-        state['reserved_cents'] = CAP_CENTS  # cancellation/kill leaves unknown-outcome freeze
+        unknown_hold_cents = reserve_cents if revision is None and panorama_test is None else CAP_CENTS
+        state['reserved_cents'] = unknown_hold_cents
         save(db, record_key, state)
         known_usage = False
+        response = None
         try:
             parameters = dict(PARAMETERS, prompt=prompt)
             if v2:
@@ -218,8 +220,20 @@ def generate(request, *, store, transport, publisher, pilot, clock=lambda: datet
             return manifest
         except Exception:
             state['state'] = 'uncertain_or_needs_review'
-            state['reserved_cents'] = reserve_cents if known_usage else CAP_CENTS
-            if known_usage:
+            state['reserved_cents'] = reserve_cents if known_usage else unknown_hold_cents
+            state['failure_accounting'] = 'original_request_hold_no_retry'
+            if isinstance(response, dict) and response.get('model', MODEL) in ALLOWED_MODELS:
+                try:
+                    _, estimated_usd = usage_cost(response.get('usage'))
+                except (ValueError, TypeError, OverflowError, RuntimeError, PilotError):
+                    pass  # malformed usage is unknown; retain the original hold
+                else:
+                    cents = int((Decimal(str(estimated_usd)) * Decimal('240')).to_integral_value(rounding=ROUND_CEILING)) + 1
+                    if cents > state['reserved_cents']:
+                        state.update(reserved_cents=cents, estimated_cost_usd=estimated_usd,
+                                     invoice_verified=False,
+                                     failure_accounting='reported_usage_exceeds_original_hold_no_retry')
+            if known_usage and state['failure_accounting'] == 'original_request_hold_no_retry':
                 state['failure_accounting'] = 'validated_usage_conservative_original_hold_no_retry'
             save(db, record_key, state)
             raise Stopped('generation_or_publication_failed_no_retry') from None
