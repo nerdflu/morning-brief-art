@@ -3046,15 +3046,63 @@
   "2026-12-27": {
     "date": "2026-12-27",
     "fingerprint": "0686a31b360dcc138ee1f3cef5b72de37411e4ea371c7cca2abb8edc4554f340",
+    "invoice_verified": false,
+    "manifest": {
+      "date": "2026-12-27",
+      "display_sha256": "0843d2404d6cae9b2b16d342d4f03321859e046ed1d869c4bd8ea987aae12393",
+      "fit_size": [
+        1200,
+        400
+      ],
+      "format_contract": "solo-panorama-v2",
+      "framing": "solo-panorama-v2-whole-source-fallback",
+      "framing_fallback": true,
+      "height": 400,
+      "image_url": "https://raw.githubusercontent.com/nerdflu/morning-brief-art/e5707a43ff27ff1c14cc5ea0b2d5e76453554888/images/2026/12/2026-12-27-solo-panorama-v2.png",
+      "layout": "non-school",
+      "manifest_url": "https://raw.githubusercontent.com/nerdflu/morning-brief-art/4aa24f295985999c32a809b71565066803ba278a/manifests/2026-12-27.json",
+      "model": "gpt-image-2.5-flare",
+      "original_height": 624,
+      "original_sha256": "a2e4ca28620e9caf6ac10a1b6cfe0d1f025425f7566ef926395184b13cfe4912",
+      "original_url": "https://raw.githubusercontent.com/nerdflu/morning-brief-art/c98f1a66c5aeec5c29b08a1ac5688a23b53e832b/images/2026/12/2026-12-27-solo-panorama-v2-original.png",
+      "original_width": 1872,
+      "paste_xy": [
+        336,
+        0
+      ],
+      "source_crop_bounds": [
+        0,
+        0,
+        1872,
+        624
+      ],
+      "verified": true,
+      "width": 1872
+    },
     "model": "gpt-image-2.5-flare",
     "month": "2026-12",
     "original_reserved_cents": 50,
-    "reserved_cents": 50,
+    "reserved_cents": 2,
     "result": {
+      "archived_original_url": "https://raw.githubusercontent.com/nerdflu/morning-brief-art/c98f1a66c5aeec5c29b08a1ac5688a23b53e832b/images/2026/12/2026-12-27-solo-panorama-v2-original.png",
       "cost_basis": "Flare standard text input $5/M; image output $30/M; excludes FX/fees/tax",
       "estimated_cost_usd": 0.003215,
-      "height": 624,
+      "fit_size": [
+        1200,
+        400
+      ],
+      "format_contract": "solo-panorama-v2",
+      "framing": "solo-panorama-v2-whole-source-fallback",
+      "framing_fallback": true,
+      "height": 400,
+      "layout": "non-school",
       "model": "gpt-image-2.5-flare",
+      "original_height": 624,
+      "original_width": 1872,
+      "paste_xy": [
+        336,
+        0
+      ],
       "reported_usage": {
         "input_tokens": 259,
         "input_tokens_details": {
@@ -3070,13 +3118,20 @@
       },
       "request_id": "req_3a53e6b0a0234402b87437d728c0833c",
       "sha256": "a2e4ca28620e9caf6ac10a1b6cfe0d1f025425f7566ef926395184b13cfe4912",
+      "source_crop_bounds": [
+        0,
+        0,
+        1872,
+        624
+      ],
       "usage": {
         "input_tokens": 259,
         "output_tokens": 64
       },
       "width": 1872
     },
-    "state": "submitted"
+    "settlement_basis": "usage_estimate_usd_x_2_fx_x_1.2_fees_tax_rounded_up_plus_1_cent",
+    "state": "complete"
   },
   "budget-policy": {
     "approval_reference": "user-approved-2026-10-27-AUD5-daily-art",
