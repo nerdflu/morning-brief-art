@@ -3050,6 +3050,32 @@
     "month": "2026-12",
     "original_reserved_cents": 50,
     "reserved_cents": 50,
+    "result": {
+      "cost_basis": "Flare standard text input $5/M; image output $30/M; excludes FX/fees/tax",
+      "estimated_cost_usd": 0.003215,
+      "height": 624,
+      "model": "gpt-image-2.5-flare",
+      "reported_usage": {
+        "input_tokens": 259,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 259
+        },
+        "output_tokens": 64,
+        "output_tokens_details": {
+          "image_tokens": 64,
+          "text_tokens": 0
+        },
+        "total_tokens": 323
+      },
+      "request_id": "req_3a53e6b0a0234402b87437d728c0833c",
+      "sha256": "a2e4ca28620e9caf6ac10a1b6cfe0d1f025425f7566ef926395184b13cfe4912",
+      "usage": {
+        "input_tokens": 259,
+        "output_tokens": 64
+      },
+      "width": 1872
+    },
     "state": "submitted"
   },
   "budget-policy": {
