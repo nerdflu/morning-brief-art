@@ -1,0 +1,53 @@
+name: Verify artwork delivery
+on:
+  workflow_run:
+    workflows: ["Generate daily art"]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      daily_run:
+        description: Successful original daily push run ID (verification only)
+        required: true
+        type: string
+      revision_run:
+        description: Successful revision run ID only for an explicitly selected revision
+        required: false
+        type: string
+
+# No image key, Sheets access, generation, workflow dispatch or schedule.
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: morning-brief-art-writer
+  queue: max
+jobs:
+  verify:
+    if: >-
+      github.repository == 'nerdflu/morning-brief-art' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
+      ((github.event_name == 'workflow_dispatch' && github.actor == 'nerdflu') ||
+       (github.event_name == 'workflow_run' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.actor.login == 'nerdflu' &&
+        github.event.workflow_run.run_attempt == 1 &&
+        github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Verify existing receipts and publish only the selected display record
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAILY_RUN: ${{ github.event.workflow_run.id || inputs.daily_run }}
+          REVISION_RUN: ${{ inputs.revision_run }}
+        run: python -B delivery/verify.py
