@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-31",
+  "display_sha256": "4e7221ffbe95e38b6c672b13b29e8aa817c18a6ab3758315fc566fed322bdd13",
+  "format_contract": "landscape-cover-v3",
+  "framing": "native-landscape-cover-v3",
+  "height": 624,
+  "image_url": "https://raw.githubusercontent.com/nerdflu/morning-brief-art/a4d587eefee5ffca6e2959d6d33adfd2e290d71d/images/2026/12/2026-12-31-landscape-cover-v3.png",
+  "layout": "solo",
+  "model": "gpt-image-2.5-flare",
+  "original_height": 624,
+  "original_sha256": "b24d0e22ca838765cc6b81d535c7fdaf9244954963889484f377240644ac072b",
+  "original_url": "https://raw.githubusercontent.com/nerdflu/morning-brief-art/00a668f4d4e98f966087ce47c31968bf0ba80b39/images/2026/12/2026-12-31-landscape-cover-v3-original.png",
+  "original_width": 1872,
+  "source_crop_bounds": [
+    0,
+    0,
+    1872,
+    624
+  ],
+  "width": 1872
+}
